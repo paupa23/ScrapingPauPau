@@ -133,6 +133,31 @@ main.style.height='calc(var(--screen) + '+(stages.length-1)*92+'svh)';
 const limit=x=>Math.max(0,Math.min(1,x));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let lastActive=-1,queued=false;
+// Keep controls and captions outside the height available for scene content.
+function fitBlock(block,container){
+ block.style.zoom='1';
+ const available=container.getBoundingClientRect().height-4;
+ if(available<=0||block.getBoundingClientRect().height<=available)return;
+ let low=0.1,high=1;
+ for(let step=0;step<9;step++){
+  const scale=(low+high)/2;
+  block.style.zoom=String(scale);
+  if(block.getBoundingClientRect().height<=available)low=scale;
+  else high=scale;
+ }
+ block.style.zoom=String(low);
+}
+function fitScene(){
+ if(lastActive<0)return;
+ fitBlock(stages[lastActive],words);
+ if(!panel.hidden)fitBlock(panel,visual);
+ if(stages[lastActive].dataset.anchor==='outfit')fitBlock(receipt,visual);
+}
+new ResizeObserver(fitScene).observe(frame);
+details.addEventListener('toggle',fitScene);
+chart.addEventListener('load',fitScene);
+words.addEventListener('click',()=>requestAnimationFrame(fitScene));
+document.fonts.ready.then(fitScene);
 function draw(){
  queued=false;
  const distance=main.offsetHeight-frame.offsetHeight;
@@ -163,7 +188,7 @@ function draw(){
    result.textContent=scene.result;
   }
   tag.textContent=tags[view]||'';
-  productView.inert=active!==0;lastActive=active;
+  productView.inert=active!==0;lastActive=active;fitScene();
  }
  $('progress').style.transform='scaleX('+t/(stages.length-1)+')';
  function pose(el,opacity,x,y,angle,scale){

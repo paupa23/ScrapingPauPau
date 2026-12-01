@@ -106,3 +106,20 @@ header nav a[aria-current=step]{color:var(--mint);text-decoration:underline;text
     grid-template-columns:58% 42%;grid-template-rows:minmax(0,1fr);
   }
 }
+.fixedScene{grid-template-rows:minmax(0,1fr)}
+.narrative{height:100%;min-height:0;grid-template-rows:minmax(0,1fr)}
+.narrative>.sceneCopy,.prop>.notebookPanel{max-height:none;overflow:visible}
+.sceneCopy h2,.sceneCopy article:only-of-type h3{font-size:clamp(34px,min(4.8vw,8svh),76px)}
+.prop{grid-template: minmax(0,1fr) / minmax(0,1fr)}
+.notebookPanel pre{overflow:visible;white-space:pre-wrap;overflow-wrap:anywhere}
+.noteControls{display:flex;justify-content:space-between;gap:12px}
+.noteControls button{float:none;font-size:15px;padding:8px 12px;border:1px solid var(--rule);border-radius:20px}
+#dialog{max-height:none;overflow:visible}
+@media(max-width:750px){
+ .fixedScene,.fixedScene:has(.sceneCopy[data-anchor=inicio]:not([hidden])){grid-template-rows:minmax(0,1.35fr) minmax(0,1fr)}
+ .sceneCopy h2,.sceneCopy article:only-of-type h3{font-size:clamp(30px,min(8vw,7.2svh),48px)}
+}
+@media(max-height:500px) and (min-width:520px){
+ .fixedScene,.fixedScene:has(.sceneCopy[data-anchor=inicio]:not([hidden])){grid-template: minmax(0,1fr) / 55% 45%}
+ #dialog{padding:10px 24px}#dialog h2,#noteList h3{margin:4px 0}
+}

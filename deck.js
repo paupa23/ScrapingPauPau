@@ -21,12 +21,21 @@ document.querySelectorAll('.pipeline article,.findings article').forEach(el=>obs
 $('noteList').innerHTML=notes.map(([scene,title,speaker,body])=>
  '<section data-scene="'+scene+'"><small>'+speaker+'</small><h3>'+title+'</h3><p>'+body+'</p></section>'
 ).join('');
+let currentNote=0;
+function showNote(index){
+ const entries=[...$('noteList').children];
+ currentNote=index;
+ entries.forEach((entry,i)=>entry.hidden=i!==index);
+ $('prevNote').disabled=index===0;
+ $('nextNote').disabled=index===entries.length-1;
+}
 function openNotes(){
  const scene=document.querySelector('.sceneCopy:not([hidden])')?.dataset.anchor;
+ showNote(Math.max(0,[...$('noteList').children].findIndex(el=>el.dataset.scene===scene)));
  $('dialog').showModal();
- const note=[...$('noteList').children].find(el=>el.dataset.scene===scene);
- if(note) $('dialog').scrollTop+=note.getBoundingClientRect().top-$('dialog').getBoundingClientRect().top-64;
 }
+$('prevNote').onclick=()=>showNote(currentNote-1);
+$('nextNote').onclick=()=>showNote(currentNote+1);
 $('notes').onclick=openNotes;
 $('close').onclick=()=>$('dialog').close();
 const root=document.documentElement;
