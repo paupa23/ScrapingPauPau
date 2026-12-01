@@ -1,0 +1,95 @@
+const main=document.querySelector('main');
+const pick=(selector)=>main.querySelector(selector);
+const productView=pick('.showcase'), receipt=pick('.receipt');
+const stages=[];
+function layer(id,content){
+ const el=document.createElement('section');el.className='sceneCopy';el.dataset.anchor=id;
+ for(const part of content) el.append(part);
+ stages.push(el);
+}
+function label(text){const node=document.createElement('div');node.className='kicker';node.textContent=text;return node}
+function children(selector){return [...pick(selector).children]}
+layer('inicio',children('.heroText'));
+layer('catalogo',[...children('#catalogo').slice(0,2),pick('.stats')]);
+layer('metodo',[pick('#metodo .kicker'),pick('#metodo h2'),...children('.pipeline')]);
+const findings=children('.findings');
+layer('hallazgos',[label('HALLAZGOS / PRECIO'),findings[0]]);
+layer('tallas',[label('HALLAZGOS / DISPONIBILIDAD'),findings[1]]);
+layer('tejidos',[label('HALLAZGOS / COMPOSICIÓN'),findings[2]]);
+layer('drops',[label('HALLAZGOS / LANZAMIENTOS'),findings[3]]);
+layer('outfit',children('#outfit > div'));
+layer('cierre',children('#cierre'));
+const frame=document.createElement('div');frame.className='fixedScene';
+const words=document.createElement('div');words.className='narrative';words.append(...stages);
+const visual=document.createElement('div');visual.className='visual';
+const prop=document.createElement('div');prop.className='prop';
+const garment=document.createElement('img');garment.className='garment';garment.src='prenda1.webp';garment.alt='Chaqueta Harper Dark Blue Denim';
+const cap=document.createElement('img');cap.className='cap';cap.src='prenda2.webp';cap.alt='Gorra Sour Black';
+const tag=document.createElement('div');tag.className='floatingTag';tag.setAttribute('aria-hidden','true');
+const caption=document.createElement('div');caption.className='sceneCaption';caption.textContent='DESPLÁZATE PARA EXPLORAR';
+prop.append(productView,garment,cap,receipt,tag);visual.append(prop);frame.append(words,visual,caption);
+const controls=document.createElement('div');
+controls.className='sceneControls';
+controls.setAttribute('role','group');
+controls.setAttribute('aria-label','Recorrer la presentación');
+function stepButton(label,delta){
+ const button=document.createElement('button');
+ button.type='button';
+ button.textContent=label;
+ button.addEventListener('click',()=>{
+  const target=anchors[lastActive+delta];
+  if(target) target.scrollIntoView({block:'start',behavior:'instant'});
+  draw();
+ });
+ controls.append(button);
+ return button;
+}
+const previous=stepButton('Atrás',-1);
+const next=stepButton('Siguiente',1);
+frame.append(controls);
+const anchors=stages.map((s,i)=>{const a=document.createElement('div');a.className='scrollAnchor';a.id=s.dataset.anchor;a.style.top=(i*100/(stages.length-1))+'%';return a});
+const track=document.createElement('div');track.className='anchorTrack';track.append(...anchors);
+main.replaceChildren(track,frame);main.className='story';
+const palette=[[213,198,253],[204,210,247],[216,253,119],[247,243,229],[211,226,250],[235,214,199],[210,231,184],[213,198,253],[248,246,240]];
+const tags=['','1.698 PRODUCTOS','HTML / JSON','MEDIANA · 45 €','XS / XXL','FIBRAS','DROPS / SS26','','19 NOV 2026'];
+const limit=x=>Math.max(0,Math.min(1,x));
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let lastActive=-1,queued=false;
+function draw(){
+ queued=false;
+ const distance=main.offsetHeight-frame.offsetHeight;
+ const t=limit(-((main.getBoundingClientRect().top-(root.classList.contains('expanded')?0:62))/Math.max(1,distance)))*(stages.length-1);
+ const a=Math.floor(t),b=Math.min(a+1,stages.length-1),f=t-a;
+ const active=Math.round(t), motion=reduced.matches?0:1;
+ frame.style.backgroundColor='rgb('+palette[a].map((n,i)=>Math.round(n+(palette[b][i]-n)*f)).join(',')+')';
+ if(active!==lastActive){
+  if(lastActive>=0&&stages[lastActive].contains(document.activeElement))document.activeElement.blur();
+  stages.forEach((s,i)=>{
+   s.hidden=i!==active;
+   s.inert=i!==active;
+  });
+  previous.disabled=active===0;
+  next.disabled=active===stages.length-1;
+  tag.textContent=tags[active];
+  productView.inert=active!==0;lastActive=active;
+ }
+ $('progress').style.transform='scaleX('+t/(stages.length-1)+')';
+ function pose(el,opacity,x,y,angle,scale){
+   el.style.opacity=opacity;el.style.pointerEvents=opacity&&el===productView&&active===0?'auto':'none';
+   el.style.transform='translate3d('+x*motion+'%,'+y*motion+'%,0) rotate('+angle*motion+'deg) scale('+(1+(scale-1)*motion)+')';
+ }
+ const hoodie=Number(active<2),jacket=Number(active>=2&&active<=4);
+ const hat=Number(active===5||active===6),paper=Number(active===7),final=Number(active===8);
+ pose(productView,Math.max(hoodie,final),-4*Math.sin(t),-4*Math.sin(t*1.1),Math.sin(t)*8,1+.12*Math.sin(t));
+ pose(garment,jacket,8*Math.sin(t*1.6),Math.cos(t*1.4)*7,18*Math.sin(t*.95),.87+.12*Math.cos(t*1.4));
+ pose(cap,hat,6*Math.sin(t),-8*(t-5.8),-17+15*(t-5.2),.85+.08*(t-5));
+ pose(receipt,paper,12*(7-t),23*(7-t),4*(7-t),.95+.07*limit(t-6));
+ tag.style.opacity=tags[active]?1:0;
+ tag.style.transform='translateY('+Math.sin(t*2)*16*motion+'px) rotate('+(-6+t)*motion+'deg)';
+ productView.querySelector('.picker').style.opacity=1-limit(t*2);
+ productView.querySelector('.priceTag').style.opacity=1-limit(t*1.7);
+ caption.textContent=active===0?'DESPLÁZATE PARA EXPLORAR':active===8?'FIN DEL RECORRIDO':'ARCHIVO SCUFFERS  /  '+String(active+1).padStart(2,'0');
+}
+function schedule(){if(!queued){queued=true;requestAnimationFrame(draw)}}
+window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);reduced.addEventListener('change',schedule);draw();
+if(location.hash){const target=document.getElementById(location.hash.slice(1));if(target?.classList.contains('scrollAnchor'))target.scrollIntoView({behavior:'instant'})}
