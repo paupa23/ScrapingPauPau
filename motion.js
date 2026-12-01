@@ -12,11 +12,18 @@ function children(selector){return [...pick(selector).children]}
 layer('inicio',children('.heroText'));
 layer('catalogo',[...children('#catalogo').slice(0,2),pick('.stats')]);
 layer('metodo',[pick('#metodo .kicker'),pick('#metodo h2'),...children('.pipeline')]);
+function codeLayer(scene){
+ const heading=document.createElement('h2');heading.textContent=scene.title;
+ const explanation=document.createElement('p');explanation.textContent=scene.text;
+ layer(scene.id,[label('EL CÓDIGO / PYTHON'),heading,explanation]);
+}
+notebookScenes.slice(0,3).forEach(codeLayer);
 const findings=children('.findings');
 layer('hallazgos',[label('HALLAZGOS / PRECIO'),findings[0]]);
 layer('tallas',[label('HALLAZGOS / DISPONIBILIDAD'),findings[1]]);
 layer('tejidos',[label('HALLAZGOS / COMPOSICIÓN'),findings[2]]);
 layer('drops',[label('HALLAZGOS / LANZAMIENTOS'),findings[3]]);
+codeLayer(notebookScenes[3]);
 layer('outfit',children('#outfit > div'));
 layer('cierre',children('#cierre'));
 const frame=document.createElement('div');frame.className='fixedScene';
@@ -27,6 +34,11 @@ const garment=document.createElement('img');garment.className='garment';garment.
 const cap=document.createElement('img');cap.className='cap';cap.src='prenda2.webp';cap.alt='Gorra Sour Black';
 const tag=document.createElement('div');tag.className='floatingTag';tag.setAttribute('aria-hidden','true');
 const caption=document.createElement('div');caption.className='sceneCaption';caption.textContent='DESPLÁZATE PARA EXPLORAR';
+const panel=document.createElement('section');panel.className='notebookPanel';
+const fileLink=document.createElement('a');fileLink.target='_blank';fileLink.rel='noopener';
+const snippet=document.createElement('pre');
+const result=document.createElement('p');
+panel.append(fileLink,snippet,result);prop.append(panel);
 prop.append(productView,garment,cap,receipt,tag);visual.append(prop);frame.append(words,visual,caption);
 const controls=document.createElement('div');
 controls.className='sceneControls';
@@ -52,6 +64,12 @@ const track=document.createElement('div');track.className='anchorTrack';track.ap
 main.replaceChildren(track,frame);main.className='story';
 const palette=[[19,18,28],[22,22,32],[17,28,28],[24,21,32],[18,26,38],[30,22,30],[20,30,27],[26,21,36],[19,20,27]];
 const tags=['','1.698 PRODUCTOS','HTML / JSON','MEDIANA · 45 €','XS / XXL','FIBRAS','DROPS / SS26','','19 NOV 2026'];
+const originalScenes=['inicio','catalogo','metodo','hallazgos','tallas','tejidos','drops','outfit','cierre'];
+function visualIndex(i){
+ const index=originalScenes.indexOf(stages[i].dataset.anchor);
+ return index>=0?index:stages[i].dataset.anchor==='calculo'?6:2;
+}
+main.style.height='calc(var(--screen) + '+(stages.length-1)*92+'svh)';
 const limit=x=>Math.max(0,Math.min(1,x));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 let lastActive=-1,queued=false;
@@ -61,7 +79,9 @@ function draw(){
  const t=limit(-((main.getBoundingClientRect().top-(root.classList.contains('expanded')?0:62))/Math.max(1,distance)))*(stages.length-1);
  const a=Math.floor(t),b=Math.min(a+1,stages.length-1),f=t-a;
  const active=Math.round(t), motion=reduced.matches?0:1;
- frame.style.backgroundColor='rgb('+palette[a].map((n,i)=>Math.round(n+(palette[b][i]-n)*f)).join(',')+')';
+ frame.style.backgroundColor='rgb('+palette[visualIndex(a)].map((n,i)=>Math.round(n+(palette[visualIndex(b)][i]-n)*f)).join(',')+')';
+ const scene=notebookScenes.find(item=>item.id===stages[active].dataset.anchor);
+ const view=scene?-1:visualIndex(active);
  if(active!==lastActive){
   if(lastActive>=0&&stages[lastActive].contains(document.activeElement))document.activeElement.blur();
   stages.forEach((s,i)=>{
@@ -70,7 +90,14 @@ function draw(){
   });
   previous.disabled=active===0;
   next.disabled=active===stages.length-1;
-  tag.textContent=tags[active];
+  panel.hidden=!scene;
+  if(scene){
+   fileLink.textContent=scene.file+'.ipynb';
+   fileLink.href='https://github.com/Puuaa7/scrapingPauPau/blob/main/notebook/'+scene.file+'.ipynb';
+   snippet.textContent=scene.code;panel.scrollTop=0;snippet.scrollLeft=0;
+   result.textContent=scene.result;
+  }
+  tag.textContent=tags[view]||'';
   productView.inert=active!==0;lastActive=active;
  }
  $('progress').style.transform='scaleX('+t/(stages.length-1)+')';
@@ -78,17 +105,17 @@ function draw(){
    el.style.opacity=opacity;el.style.pointerEvents=opacity&&el===productView&&active===0?'auto':'none';
    el.style.transform='translate3d('+x*motion+'%,'+y*motion+'%,0) rotate('+angle*motion+'deg) scale('+(1+(scale-1)*motion)+')';
  }
- const hoodie=Number(active<2),jacket=Number(active>=2&&active<=4);
- const hat=Number(active===5||active===6),paper=Number(active===7),final=Number(active===8);
+ const hoodie=Number(view>=0&&view<2),jacket=Number(view>=2&&view<=4);
+ const hat=Number(view===5||view===6),paper=Number(view===7),final=Number(view===8);
  pose(productView,Math.max(hoodie,final),-4*Math.sin(t),-4*Math.sin(t*1.1),Math.sin(t)*8,1+.12*Math.sin(t));
  pose(garment,jacket,8*Math.sin(t*1.6),Math.cos(t*1.4)*7,18*Math.sin(t*.95),.87+.12*Math.cos(t*1.4));
  pose(cap,hat,6*Math.sin(t),-8*(t-5.8),-17+15*(t-5.2),.85+.08*(t-5));
- pose(receipt,paper,12*(7-t),23*(7-t),4*(7-t),.95+.07*limit(t-6));
- tag.style.opacity=tags[active]?1:0;
+ pose(receipt,paper,0,0,2,1);
+ tag.style.opacity=tags[view]?1:0;
  tag.style.transform='translateY('+Math.sin(t*2)*16*motion+'px) rotate('+(-6+t)*motion+'deg)';
  productView.querySelector('.picker').style.opacity=1-limit(t*2);
  productView.querySelector('.priceTag').style.opacity=1-limit(t*1.7);
- caption.textContent=active===0?'DESPLÁZATE PARA EXPLORAR':active===8?'FIN DEL RECORRIDO':'ARCHIVO SCUFFERS  /  '+String(active+1).padStart(2,'0');
+ caption.textContent=active===0?'DESPLÁZATE PARA EXPLORAR':view===8?'FIN DEL RECORRIDO':'ARCHIVO SCUFFERS  /  '+String(active+1).padStart(2,'0');
 }
 function schedule(){if(!queued){queued=true;requestAnimationFrame(draw)}}
 window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);reduced.addEventListener('change',schedule);draw();
