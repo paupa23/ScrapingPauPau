@@ -21,3 +21,33 @@ html.expanded{scroll-padding-top:0}
 .expanded .story{--screen:100svh}
 .expanded .fixedScene{top:0}
 .expanded #full{font-size:16px;padding:6px}
+
+/* Edición nocturna */
+:root{color-scheme:dark;--night:#13121c;--panel:#22212c;--text:#f7f3ed;--muted:#cdcbd5;--rule:#504d5e;--lilac:#d3bcff;--mint:#c9f8ac}
+body,.hero,.block,.outfit{background-color:var(--night);color:var(--text)}
+header,.expanded header,footer{background:#121118;color:var(--text);border-color:#393641}
+.brand i{background:repeating-linear-gradient(110deg,transparent 0 3px,var(--lilac) 3px 7px)}
+#progress{background:linear-gradient(90deg,#ac91e0,var(--mint))}
+.fixedScene{background-color:var(--night);background-image:radial-gradient(ellipse at 79% 45%,#9576c125,transparent 52%)}
+.sceneCopy p,#noteList p{color:var(--muted)}
+.sceneCopy em,.big,.stats strong{color:var(--lilac)}
+.kicker,.eyebrow,.sceneCopy>small,#noteList small{color:var(--mint)}
+.sceneCaption,nav{color:var(--muted)}
+.stats>div,.sceneCopy[data-anchor=metodo] article{border-color:var(--rule)}
+.visual:before{content:'';position:absolute;inset:5% -3%;pointer-events:none;background:radial-gradient(ellipse at center,#c8b7e938,transparent 68%)}
+.orbit,.orb2{border-color:#cfb7fd45}
+.prop>.garment,.prop>.cap,.art img{filter:drop-shadow(0 1px 2px #e0d1fd60) drop-shadow(0 14px 14px #0007)}
+.priceTag,.floatingTag{color:#172017;background:var(--mint);border-color:#182118;box-shadow:3px 4px #0008}
+.picker,.receipt,dialog,#dialog #close{color:var(--text);background:var(--panel);border-color:var(--rule)}
+.picker button[aria-pressed=true]{border-color:var(--lilac)}
+.prop>.receipt{outline-color:#726780;box-shadow:8px 8px #0f0d17}
+.receipt small,.receipt .total strong{color:var(--mint)}
+.receipt div.line,.receipt .total{border-color:#62596c}
+.barcode{filter:invert(1)}
+.rail{background:#383540}.rail b{background:linear-gradient(90deg,#9176be,var(--lilac))}
+.sceneControls button,.sceneCopy #modes button,.sceneCopy #sizes button,.sceneCopy #normalize{background:#25232e;border-color:#736d80;color:var(--text)}
+.sceneControls button:last-child,.cta,.sceneCopy button[aria-pressed=true]{background:var(--mint)!important;color:#142015;border-color:var(--mint)}
+button:not(:disabled):hover,.cta:hover{filter:brightness(1.13)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--lilac);outline-offset:3px}
+dialog{box-shadow:0 24px 80px #0009}dialog::backdrop{background:#090810bb}
+#noteList section{border-color:var(--rule)}

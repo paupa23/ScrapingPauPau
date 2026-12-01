@@ -50,7 +50,7 @@ frame.append(controls);
 const anchors=stages.map((s,i)=>{const a=document.createElement('div');a.className='scrollAnchor';a.id=s.dataset.anchor;a.style.top=(i*100/(stages.length-1))+'%';return a});
 const track=document.createElement('div');track.className='anchorTrack';track.append(...anchors);
 main.replaceChildren(track,frame);main.className='story';
-const palette=[[213,198,253],[204,210,247],[216,253,119],[247,243,229],[211,226,250],[235,214,199],[210,231,184],[213,198,253],[248,246,240]];
+const palette=[[19,18,28],[22,22,32],[17,28,28],[24,21,32],[18,26,38],[30,22,30],[20,30,27],[26,21,36],[19,20,27]];
 const tags=['','1.698 PRODUCTOS','HTML / JSON','MEDIANA · 45 €','XS / XXL','FIBRAS','DROPS / SS26','','19 NOV 2026'];
 const limit=x=>Math.max(0,Math.min(1,x));
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
