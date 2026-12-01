@@ -15,17 +15,28 @@ layer('metodo',[pick('#metodo .kicker'),pick('#metodo h2'),...children('.pipelin
 function codeLayer(scene){
  const heading=document.createElement('h2');heading.textContent=scene.title;
  const explanation=document.createElement('p');explanation.textContent=scene.text;
- layer(scene.id,[label('EL CÓDIGO / PYTHON'),heading,explanation]);
+ const chapterName={'01':'Obtención','02':'Limpieza','03':'EDA'}[scene.file.slice(0,2)];
+ layer(scene.id,[label(chapterName.toUpperCase()+' / '+(scene.image?'GRÁFICO DEL NOTEBOOK':'PYTHON')),heading,explanation]);
 }
-notebookScenes.slice(0,3).forEach(codeLayer);
+function addCode(id){codeLayer(notebookScenes.find(scene=>scene.id===id))}
+for(const id of ['paginacion','tablas','muestra','extraccion','revision','normalizacion','categorias','stock','validacion','distribucion']) addCode(id);
 const findings=children('.findings');
 layer('hallazgos',[label('HALLAZGOS / PRECIO'),findings[0]]);
+addCode('cuartiles');
 layer('tallas',[label('HALLAZGOS / DISPONIBILIDAD'),findings[1]]);
+addCode('mapa');
 layer('tejidos',[label('HALLAZGOS / COMPOSICIÓN'),findings[2]]);
 layer('drops',[label('HALLAZGOS / LANZAMIENTOS'),findings[3]]);
-codeLayer(notebookScenes[3]);
+addCode('rebajas');
+addCode('calculo');
 layer('outfit',children('#outfit > div'));
 layer('cierre',children('#cierre'));
+// Keep the speaker notes in presentation order, including shared scenes.
+const noteList=document.getElementById('noteList');
+const entries=[...noteList.children];
+for(const stage of stages){
+ for(const note of entries.filter(n=>n.dataset.scene===stage.dataset.anchor))noteList.append(note);
+}
 const frame=document.createElement('div');frame.className='fixedScene';
 const words=document.createElement('div');words.className='narrative';words.append(...stages);
 const visual=document.createElement('div');visual.className='visual';
@@ -38,7 +49,9 @@ const panel=document.createElement('section');panel.className='notebookPanel';
 const fileLink=document.createElement('a');fileLink.target='_blank';fileLink.rel='noopener';
 const snippet=document.createElement('pre');
 const result=document.createElement('p');
-panel.append(fileLink,snippet,result);prop.append(panel);
+const chartLink=document.createElement('a');chartLink.target='_blank';chartLink.rel='noopener';
+const chart=document.createElement('img');chartLink.append(chart);
+panel.append(fileLink,snippet,chartLink,result);prop.append(panel);
 prop.append(productView,garment,cap,receipt,tag);visual.append(prop);frame.append(words,visual,caption);
 const controls=document.createElement('div');
 controls.className='sceneControls';
@@ -82,7 +95,10 @@ function draw(){
  frame.style.backgroundColor='rgb('+palette[visualIndex(a)].map((n,i)=>Math.round(n+(palette[visualIndex(b)][i]-n)*f)).join(',')+')';
  const scene=notebookScenes.find(item=>item.id===stages[active].dataset.anchor);
  const view=scene?-1:visualIndex(active);
+ const chapter=active<stages.findIndex(s=>s.dataset.anchor==='revision')?0:
+   active<stages.findIndex(s=>s.dataset.anchor==='distribucion')?1:2;
  if(active!==lastActive){
+  document.querySelectorAll('header nav a').forEach((a,i)=>{if(i===chapter)a.setAttribute('aria-current','step');else a.removeAttribute('aria-current')});
   if(lastActive>=0&&stages[lastActive].contains(document.activeElement))document.activeElement.blur();
   stages.forEach((s,i)=>{
    s.hidden=i!==active;
@@ -94,7 +110,9 @@ function draw(){
   if(scene){
    fileLink.textContent=scene.file+'.ipynb';
    fileLink.href='https://github.com/Puuaa7/scrapingPauPau/blob/main/notebook/'+scene.file+'.ipynb';
-   snippet.textContent=scene.code;panel.scrollTop=0;snippet.scrollLeft=0;
+   chartLink.hidden=!scene.image;
+   if(scene.image){chart.src=scene.image;chart.alt=scene.alt;chartLink.href=scene.image;chartLink.title='Ampliar gráfico'}
+   snippet.hidden=!scene.code;snippet.textContent=scene.code;panel.scrollTop=0;snippet.scrollLeft=0;
    result.textContent=scene.result;
   }
   tag.textContent=tags[view]||'';
@@ -115,7 +133,7 @@ function draw(){
  tag.style.transform='translateY('+Math.sin(t*2)*16*motion+'px) rotate('+(-6+t)*motion+'deg)';
  productView.querySelector('.picker').style.opacity=1-limit(t*2);
  productView.querySelector('.priceTag').style.opacity=1-limit(t*1.7);
- caption.textContent=active===0?'DESPLÁZATE PARA EXPLORAR':view===8?'FIN DEL RECORRIDO':'ARCHIVO SCUFFERS  /  '+String(active+1).padStart(2,'0');
+ caption.textContent=['01 / OBTENCIÓN','02 / LIMPIEZA','03 / EDA'][chapter]+' · '+(active+1)+' / '+stages.length;
 }
 function schedule(){if(!queued){queued=true;requestAnimationFrame(draw)}}
 window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);reduced.addEventListener('change',schedule);draw();

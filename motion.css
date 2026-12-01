@@ -57,3 +57,6 @@ dialog{box-shadow:0 24px 80px #0009}dialog::backdrop{background:#090810bb}
 .notebookPanel pre{color:#f4efe6;font:clamp(15px,1.3vw,22px)/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4;margin:20px 0}
 .notebookPanel p{color:var(--mint);border-top:1px solid var(--rule);padding-top:12px;font-weight:600}
 @media(max-width:750px){.notebookPanel{width:100%;max-height:100%}.notebookPanel pre{font-size:14px;line-height:1.4;margin:8px 0}.notebookPanel p{font-size:14px;padding-top:5px}}
+header nav a[aria-current=step]{color:var(--mint);text-decoration:underline;text-underline-offset:5px}
+.notebookPanel img{display:block;width:100%;margin:12px 0;border-radius:4px}
+.notebookPanel a[hidden]{display:none}
