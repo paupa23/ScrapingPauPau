@@ -33,6 +33,48 @@ addCode('rebajas');
 addCode('calculo');
 layer('outfit',children('#outfit > div'));
 layer('cierre',children('#cierre'));
+// Each question belongs to the scene that answers it.
+const questions = {
+ inicio: '¿Por qué elegimos Scuffers?',
+ catalogo: '¿Cómo lo averiguamos?',
+ paginacion: '¿Cómo descargamos toda la tienda?',
+ tablas: '¿Cómo distinguimos una prenda de sus tallas?',
+ muestra: '¿Por qué abrimos 400 fichas?',
+ extraccion: '¿Cómo sacamos el texto de cada ficha?',
+ revision: '¿Podíamos fiarnos de los datos tal como venían?',
+ normalizacion: '¿Qué hicimos con las tallas M y MEDIUM?',
+ categorias: '¿Y si un bolso aparecía entre los pantalones?',
+ stock: '¿Cómo medimos cuánto quedaba de cada prenda?',
+ validacion: '¿Qué hicimos si los materiales no sumaban el 100 %?',
+ distribucion: 'Con los datos limpios, ¿qué precio era habitual?',
+ hallazgos: '¿Cuánto cambiaba el precio según la prenda?',
+ cuartiles: '¿Se agotaban más las prendas baratas?',
+ tallas: '¿Qué talla costaba más encontrar?',
+ mapa: '¿Pasaba lo mismo en todas las categorías?',
+ tejidos: '¿Las prendas con más fibra natural costaban más?',
+ drops: '¿Cuándo llegaban prendas nuevas a la tienda?',
+ rebajas: '¿Cuántas prendas entraron en las rebajas de verano?',
+ calculo: '¿Cómo calculamos el precio de un conjunto?',
+ outfit: 'Entonces, ¿cuánto cuesta vestirse en Scuffers?',
+ cierre: '¿Qué descubrimos y qué nos queda por saber?'
+};
+stages.forEach((stage,index)=>{
+ const nextIndex=(index+1)%stages.length;
+ const destination=stages[nextIndex];
+ const button=document.createElement('button');
+ button.type='button';
+ button.className='storyQuestion';
+ button.textContent=questions[destination.dataset.anchor];
+ button.addEventListener('click',()=>{
+  anchors[nextIndex].scrollIntoView({block:'start',behavior:'instant'});
+  draw();
+  destination.tabIndex=-1;
+  destination.focus({preventScroll:true});
+ });
+ const original=stage.querySelector('a[href="#catalogo"]');
+ if(original)original.replaceWith(button);
+ else stage.append(button);
+});
 // Keep the speaker notes in presentation order, including shared scenes.
 const noteList=document.getElementById('noteList');
 const entries=[...noteList.children];
