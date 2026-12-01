@@ -10,13 +10,15 @@ function layer(id,content){
 function label(text){const node=document.createElement('div');node.className='kicker';node.textContent=text;return node}
 function children(selector){return [...pick(selector).children]}
 layer('inicio',children('.heroText'));
-layer('catalogo',[...children('#catalogo').slice(0,2),pick('.stats')]);
-layer('metodo',[pick('#metodo .kicker'),pick('#metodo h2'),...children('.pipeline')]);
+layer('catalogo',children('#catalogo'));
+
 function codeLayer(scene){
  const heading=document.createElement('h2');heading.textContent=scene.title;
  const explanation=document.createElement('p');explanation.textContent=scene.text;
- const chapterName={'01':'Obtención','02':'Limpieza','03':'EDA'}[scene.file.slice(0,2)];
- layer(scene.id,[label(chapterName.toUpperCase()+' / '+(scene.image?'GRÁFICO DEL NOTEBOOK':'PYTHON')),heading,explanation]);
+ const chapterName={'01':'Cómo hicimos el scraping','02':'Cómo limpiamos los datos','03':'Qué descubrimos'}[scene.file.slice(0,2)];
+ const content=[label(chapterName.toUpperCase()),heading,explanation];
+ if(scene.id==='normalizacion')content.push(pick('#normalize'),pick('#normalized'));
+ layer(scene.id,content);
 }
 function addCode(id){codeLayer(notebookScenes.find(scene=>scene.id===id))}
 for(const id of ['paginacion','tablas','muestra','extraccion','revision','normalizacion','categorias','stock','validacion','distribucion']) addCode(id);
@@ -51,7 +53,10 @@ const snippet=document.createElement('pre');
 const result=document.createElement('p');
 const chartLink=document.createElement('a');chartLink.target='_blank';chartLink.rel='noopener';
 const chart=document.createElement('img');chartLink.append(chart);
-panel.append(fileLink,snippet,chartLink,result);prop.append(panel);
+const example=document.createElement('strong');example.className='caseExample';
+const details=document.createElement('details');
+const summary=document.createElement('summary');summary.textContent='Ver el código del notebook';details.append(summary,snippet,fileLink);
+panel.append(example,chartLink,result,details);prop.append(panel);
 prop.append(productView,garment,cap,receipt,tag);visual.append(prop);frame.append(words,visual,caption);
 const controls=document.createElement('div');
 controls.className='sceneControls';
@@ -108,7 +113,7 @@ function draw(){
   next.disabled=active===stages.length-1;
   panel.hidden=!scene;
   if(scene){
-   fileLink.textContent=scene.file+'.ipynb';
+   example.textContent=scene.example;example.hidden=!scene.example;details.open=false;summary.textContent=scene.code?'Ver el código del notebook':'Ver el notebook original';fileLink.textContent=scene.file+'.ipynb';
    fileLink.href='https://github.com/Puuaa7/scrapingPauPau/blob/main/notebook/'+scene.file+'.ipynb';
    chartLink.hidden=!scene.image;
    if(scene.image){chart.src=scene.image;chart.alt=scene.alt;chartLink.href=scene.image;chartLink.title='Ampliar gráfico'}
@@ -133,7 +138,7 @@ function draw(){
  tag.style.transform='translateY('+Math.sin(t*2)*16*motion+'px) rotate('+(-6+t)*motion+'deg)';
  productView.querySelector('.picker').style.opacity=1-limit(t*2);
  productView.querySelector('.priceTag').style.opacity=1-limit(t*1.7);
- caption.textContent=['01 / OBTENCIÓN','02 / LIMPIEZA','03 / EDA'][chapter]+' · '+(active+1)+' / '+stages.length;
+ caption.textContent=['01 / SCRAPING','02 / LIMPIEZA','03 / HALLAZGOS'][chapter]+' · '+(active+1)+' / '+stages.length;
 }
 function schedule(){if(!queued){queued=true;requestAnimationFrame(draw)}}
 window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);reduced.addEventListener('change',schedule);draw();
