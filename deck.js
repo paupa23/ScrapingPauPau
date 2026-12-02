@@ -13,7 +13,7 @@ choices('thumbs',products.map(p=>p[0]),0,i=>{const [name,price]=products[i];$('h
 const prices=[['Ropa interior',22],['Camiseta',45],['Sudadera',79],['Pantalón',89],['Calzado',149]];
 $('prices').innerHTML=prices.map(([label,value])=>'<div class="barRow"><span>'+label+'</span><b>'+value+' €</b></div><div class="rail"><b style="--w:'+value/150*100+'%"></b></div>').join('');
 const sizes=['XS','S','M','L','XL','XXL'];
-choices('sizes',sizes,0,i=>{$('stock').textContent=[49,43,39,32,35,30][i]+' %';$('stocklabel').textContent='de las variantes '+sizes[i]+' estaban agotadas el día de la captura.'});
+choices('sizes',sizes,0,i=>{$('size-stock-percent').textContent=[49,43,39,32,35,30][i]+' %';$('stocklabel').textContent='de las variantes '+sizes[i]+' estaban agotadas el día de la captura.'});
 choices('modes',['Mínimo','Mediano','Máximo'],1,i=>{const values=[[59,29,69,35],[79,45,89,35],[82,65,89,45]][i];$('lines').innerHTML=['Sudadera','Camiseta','Pantalón','Gorra'].map((l,j)=>'<div class="line"><span>'+l+'</span><b>'+values[j]+' €</b></div>').join('');$('total').textContent=values.reduce((a,b)=>a+b,0)+' €'});
 let normalized=false;$('normalize').onclick=()=>{normalized=!normalized;$('normalize').textContent=normalized?'Restaurar etiquetas':'Unificar MEDIUM y M';$('normalized').textContent=normalized?'M + M · un solo grupo':''};
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');observer.unobserve(e.target)}}),{threshold:.12});
