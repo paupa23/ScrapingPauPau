@@ -199,7 +199,7 @@ function draw(){
  const hat=Number(view===5||view===6),paper=Number(view===7),final=Number(view===8);
  pose(productView,Math.max(hoodie,final),-4*Math.sin(t),-4*Math.sin(t*1.1),Math.sin(t)*8,1+.12*Math.sin(t));
  pose(garment,jacket,8*Math.sin(t*1.6),Math.cos(t*1.4)*7,18*Math.sin(t*.95),.87+.12*Math.cos(t*1.4));
- pose(cap,hat,6*Math.sin(t),-8*(t-5.8),-17+15*(t-5.2),.85+.08*(t-5));
+ pose(cap,hat,4*Math.sin(t),4*Math.cos(t),-8+5*Math.sin(t),.9);
  pose(receipt,paper,0,0,2,1);
  tag.style.opacity=tags[view]?1:0;
  tag.style.transform='translateY('+Math.sin(t*2)*16*motion+'px) rotate('+(-6+t)*motion+'deg)';
@@ -208,5 +208,8 @@ function draw(){
  caption.textContent=['01 / SCRAPING','02 / LIMPIEZA','03 / HALLAZGOS'][chapter]+' · '+(active+1)+' / '+stages.length;
 }
 function schedule(){if(!queued){queued=true;requestAnimationFrame(draw)}}
-window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',schedule);reduced.addEventListener('change',schedule);draw();
+window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',()=>{
+ if(lastActive>=0)anchors[lastActive].scrollIntoView({block:'start',behavior:'instant'});
+ schedule();
+});reduced.addEventListener('change',schedule);draw();
 if(location.hash){const target=document.getElementById(location.hash.slice(1));if(target?.classList.contains('scrollAnchor'))target.scrollIntoView({behavior:'instant'})}

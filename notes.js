@@ -26,7 +26,7 @@ const notes = [
  [
   "normalizacion",
   "El ejemplo de MEDIUM",
-  "Pau Pastó",
+  "Pau Mas",
   "Antes salían M y MEDIUM por separado. Había 388 MEDIUM. Con replace pasan al mismo grupo y podemos comparar los porcentajes de agotamiento."
  ],
  [
@@ -62,14 +62,14 @@ const notes = [
  [
   "outfit",
   "¿Cuánto cuesta vestirse aquí?",
-  "Pau Mas y Pau Pastó",
-  "Mas: volvemos al cliente que entraba buscando una sudadera. ¿Y si le suma camiseta, pantalón y gorra? Pastó: 79, 45, 89 y 35 euros con los precios medianos. En el ticket se ve qué cambia si elegimos las opciones más baratas."
+  "Pau Pastó",
+  "Volvemos al cliente que entraba buscando una sudadera. ¿Y si le suma camiseta, pantalón y gorra? 79, 45, 89 y 35 euros con los precios medianos. En el ticket se ve qué cambia si elegimos las opciones más baratas."
  ],
  [
   "cierre",
   "Lo que descubrimos",
-  "Pau Mas y Pau Pastó",
-  "Mas: mirar la tienda entera nos dejó ver cosas que una ficha nunca enseña, como la diferencia entre XS y XXL. Pastó: nos queda una pregunta abierta. Si mañana vuelve a haber M, ¿cuándo repusieron? Con una captura diaria lo podríamos acotar."
+  "Pau Pastó",
+  "Mirar la tienda entera nos dejó ver cosas que una ficha nunca enseña, como la diferencia entre XS y XXL. Nos queda una pregunta abierta. Si mañana vuelve a haber M, ¿cuándo repusieron? Con una captura diaria lo podríamos acotar."
  ],
  [
   "tablas",
@@ -86,26 +86,26 @@ const notes = [
  [
   "revision",
   "De la descarga a la limpieza",
-  "Pau Mas y Pau Pastó",
-  "Mas: ya teníamos las filas guardadas. Antes de sacar gráficas, nos preguntamos si dos nombres distintos podían significar lo mismo. Pastó: en las tallas encontramos un ejemplo enseguida."
+  "Pau Mas",
+  "Ya teníamos las filas guardadas. Antes de sacar gráficas, miramos si dos nombres distintos podían significar lo mismo. En las tallas encontramos un ejemplo enseguida."
  ],
  [
   "categorias",
   "Un bolso entre los pantalones.",
   "Pau Mas",
-  "El error importa aunque el precio sea correcto: el bolso acabaría dentro de la mediana de los pantalones. Dejamos la categoría automática para comprobar el antes y el después. Aquí enlazamos con Pastó y las variables nuevas."
+  "El error importa aunque el precio sea correcto: el bolso acabaría dentro de la mediana de los pantalones. Dejamos la categoría automática para comprobar el antes y el después."
  ],
  [
   "stock",
   "Convertir tallas en un porcentaje.",
-  "Pau Pastó",
+  "Pau Mas",
   "El denominador cambia la pregunta. Una cosa es contar variantes agotadas y otra contar productos agotados del todo. Comprobamos también que el número de variantes por producto coincidía con el primer notebook."
  ],
  [
   "validacion",
   "¿Suman 100 las fibras?",
-  "Pau Pastó",
-  "Clasificamos las fibras y comprobamos la suma en el segundo notebook. Con la unión por la izquierda conservamos los 1.698 productos aunque solo 386 tengan composición válida. Estas tablas pasan a data/processed, que es de donde lee el EDA."
+  "Pau Mas",
+  "Clasificamos las fibras y comprobamos la suma en el segundo notebook. Con la unión por la izquierda conservamos los 1.698 productos aunque solo 386 tengan composición válida. Estas tablas pasan a data/processed, que es de donde lee el EDA. Aquí le paso la palabra a Pau Pastó para ver qué encontramos en los gráficos."
  ],
  [
   "distribucion",
@@ -128,7 +128,7 @@ const notes = [
  [
   "rebajas",
   "¿La mitad de qué catálogo?",
-  "Pau Mas",
+  "Pau Pastó",
   "Si dividimos entre los 1.698 actuales, metemos prendas que todavía no existían en verano. Las etiquetas nos sirven para reconstruir la campaña; no tenemos los precios cobrados en cada venta."
  ]
 ];
